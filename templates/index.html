@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSentinel Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>🛡️ CyberSentinel</h1>
+    <p>Intelligent Network Threat Detection & Security Monitoring</p>
+    <span class="status">● SYSTEM READY</span>
+</header>
+
+<main>
+
+    <section class="stats">
+        <div class="card">
+            <h3>Total Security Events</h3>
+            <h2>{{ stats.total }}</h2>
+        </div>
+        <div class="card high">
+            <h3>High Threats</h3>
+            <h2>{{ stats.high }}</h2>
+        </div>
+        <div class="card medium">
+            <h3>Medium Threats</h3>
+            <h2>{{ stats.medium }}</h2>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>🔍 Analyze Security Event</h2>
+
+        <form action="{{ url_for('add_security_event') }}" method="POST">
+            <label>Event Type</label>
+            <select name="event_type" required>
+                <option value="failed_login">Failed Login Attempts</option>
+                <option value="port_scan">Port Scanning Activity</option>
+                <option value="normal">Normal Activity</option>
+            </select>
+
+            <label>Event Count</label>
+            <input type="number" name="count" min="1" max="1000" value="6" required>
+
+            <label>Source IP Address</label>
+            <input type="text" name="source_ip" value="192.168.1.10" required>
+
+            <button type="submit">Analyze Event</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>📊 Security Event History</h2>
+
+        <form action="{{ url_for('clear_history') }}" method="POST"
+              onsubmit="return confirm('Are you sure you want to clear all history?')">
+            <button type="submit">Clear History</button>
+        </form>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Event Type</th>
+                        <th>Count</th>
+                        <th>Source IP</th>
+                        <th>Threat Level</th>
+                        <th>Alert Message</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for event in events %}
+                    <tr>
+                        <td>{{ event[0] }}</td>
+                        <td>{{ event[1] }}</td>
+                        <td>{{ event[2] }}</td>
+                        <td>{{ event[3] }}</td>
+                        <td class="{{ event[4]|lower }}">{{ event[4] }}</td>
+                        <td>{{ event[5] }}</td>
+                        <td>{{ event[6] }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7">No security events recorded yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer>
+        <p>CyberSentinel | Cyber Security Monitoring Project</p>
+        <p>Educational threat detection using Python and Flask</p>
+    </footer>
+
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
