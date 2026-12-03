@@ -1,6 +1,15 @@
+<<<<<<< HEAD
 .venv/
 __pycache__/
 *.pyc
 database/security.db
 .env
+=======
+.venv/
+__pycache__/
+*.pyc
+database/security.db
+.env
+>>>>>>> origin/main
 .vscode/
+*.db
